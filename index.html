@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘筱和他的小可爱的回忆</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="floating-hearts" id="hearts"></div>
+    <div class="radiant-bg"></div>
+    <div class="radiant-rays-bg">
+        <div class="rays-container">
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+            <div class="ray-beam"></div>
+        </div>
+    </div>
+    <div class="light-rays"></div>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🐵</div>
+                </div>
+                <h1>刘筱和他的小可爱的回忆</h1>
+                <p class="subtitle">✨ 记录我们的美好时光 ✨</p>
+
+                <div class="nav-tabs">
+                    <button class="nav-tab active" data-section="home">🏠 首页</button>
+                    <button class="nav-tab" data-section="photos">📷 照片墙</button>
+                    <button class="nav-tab" data-section="timeline">📅 时间轴</button>
+                    <button class="nav-tab" data-section="directory">📁 目录</button>
+                    <button class="nav-tab" data-section="diary">📝 日记</button>
+                </div>
+            </div>
+        </header>
+
+        <section id="home" class="section active">
+            <div class="card">
+                <h2 class="card-title">欢迎来到我们的回忆空间</h2>
+                <p style="color: var(--text-light); margin-bottom: 25px; line-height: 1.8;">
+                    这里收藏着刘筱和小可爱的每一个美好瞬间，每一张照片，每一个故事。
+                    让我们一起重温那些温暖而甜蜜的时光吧 💕
+                </p>
+
+                <div class="stats-grid">
+                    <div class="stat-card scroll-animate">
+                        <div class="stat-number" id="photoCount">0</div>
+                        <div class="stat-label">照片数量</div>
+                    </div>
+                    <div class="stat-card scroll-animate">
+                        <div class="stat-number" id="memoryCount">0</div>
+                        <div class="stat-label">回忆故事</div>
+                    </div>
+                    <div class="stat-card scroll-animate">
+                        <div class="stat-number" id="diaryCount">0</div>
+                        <div class="stat-label">日记篇数</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">最新回忆</h2>
+                <div id="timelineView" class="timeline-container"></div>
+            </div>
+        </section>
+
+        <section id="photos" class="section">
+            <div class="card">
+                <h2 class="card-title">照片管理</h2>
+                <div class="action-bar">
+                    <button class="btn-primary" onclick="document.getElementById('photoInput').click()">📤 上传照片</button>
+                    <input type="file" id="photoInput" accept="image/jpeg,image/png" multiple style="display: none">
+                    <button class="btn-secondary" onclick="document.getElementById('memoryModal').classList.add('active')">➕ 添加回忆</button>
+                </div>
+
+                <div class="category-tags">
+                    <span class="category-tag active" onclick="app.filterPhotos('all')">全部</span>
+                    <span class="category-tag" onclick="app.filterPhotos('日常')">🌸 日常</span>
+                    <span class="category-tag" onclick="app.filterPhotos('旅行')">✈️ 旅行</span>
+                    <span class="category-tag" onclick="app.filterPhotos('纪念日')">💝 纪念日</span>
+                    <span class="category-tag" onclick="app.filterPhotos('美食')">🍰 美食</span>
+                </div>
+
+                <div id="photoGrid" class="photo-grid"></div>
+            </div>
+        </section>
+
+        <section id="timeline" class="section">
+            <div class="card">
+                <h2 class="card-title">美好时光轴</h2>
+                <div class="action-bar">
+                    <button class="btn-primary" onclick="document.getElementById('memoryModal').classList.add('active')">➕ 添加回忆</button>
+                </div>
+                <div class="timeline-container" id="timelineViewFull"></div>
+            </div>
+        </section>
+
+        <section id="directory" class="section">
+            <div class="card">
+                <h2 class="card-title">回忆目录</h2>
+                <div class="action-bar">
+                    <button class="btn-primary" onclick="document.getElementById('directoryModal').classList.add('active')">📁 新建目录</button>
+                </div>
+                <ul class="directory-tree" id="directoryList"></ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">目录内容</h2>
+                <div id="directoryContent" class="photo-grid">
+                    <div class="empty-state">
+                        <div class="empty-icon">📂</div>
+                        <p class="empty-text">选择一个目录查看内容</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="diary" class="section">
+            <div class="card">
+                <h2 class="card-title">日记本</h2>
+                <div class="action-bar">
+                    <button class="btn-primary" onclick="document.getElementById('diaryModal').classList.add('active')">✍️ 写日记</button>
+                </div>
+
+                <div class="editor-container">
+                    <div class="editor-toolbar">
+                        <button class="toolbar-btn" onclick="app.formatText('bold')"><b>B</b></button>
+                        <button class="toolbar-btn" onclick="app.formatText('italic')"><i>I</i></button>
+                        <button class="toolbar-btn" onclick="app.formatText('underline')"><u>U</u></button>
+                        <button class="toolbar-btn" onclick="app.formatText('insertUnorderedList')">• 列表</button>
+                        <button class="toolbar-btn" onclick="app.formatText('insertOrderedList')">1. 列表</button>
+                        <button class="toolbar-btn" onclick="app.insertDate()">📅 日期</button>
+                        <button class="toolbar-btn" onclick="app.toggleEmojiPicker()">😊 表情</button>
+                        <div id="emojiPicker" class="emoji-picker" style="display: none;">
+                            😀 😊 😍 🥰 😘 😎 🥳 🎉 💕 💖 💝 ❤️ 🩷 🤗 🤩 😋 🥺 😌 🥲 😇
+                            📸 📷 🖼️ 🎨 🎭 🎬 🎶 🎵 🎹 🎸 🎤 🎧 🎪 🎡 🎢 🎠 🏰
+                            🌺 🌸 🌼 🌷 🌹 🥀 🌻 🌞 🌙 ⭐ 🌟 ✨ 💫 🌈 ☀️ ⛅ ❤️
+                            🚀 ✈️ 🚗 🚢 🚲 🚂 🚌 🚕 🚙 🛴 🛵 🚑 🚓 🚒 ⛵ 🛸
+                            🍎 🍊 🍋 🍇 🍉 🍓 🍑 🍒 🥝 🍌 🍍 🥭 🍎 🍐 🍑 🍒
+                            🎂 🍰 🍪 🍩 🍫 🍬 🍭 🍮 🍯 🥛 🧁 🍦 🍨 🍧 ☕ 🍵
+                            🏠 🏡 🏢 🏬 🏭 🏰 🏯 🏟️ 🎡 🎢 🎠 🏪 🏫 🏥 🏦 🏩
+                            🌍 🌎 🌏 🌋 🌊 🏝️ 🏔️ 🌄 🌅 🌆 🌇 🌈 ☁️ ❄️ ⛅
+                        </div>
+                    </div>
+                    <textarea class="editor-area" id="diaryContent" placeholder="在这里写下今天的回忆..."></textarea>
+                </div>
+
+                <div id="diaryEntries"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="memoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">添加回忆</h3>
+                <button class="close-btn" onclick="app.closeModal('memoryModal')">×</button>
+            </div>
+            <form id="memoryForm">
+                <div class="form-group">
+                    <label class="form-label">标题</label>
+                    <input type="text" class="form-input" id="memoryTitle" required placeholder="输入回忆标题">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">日期</label>
+                    <input type="date" class="form-input" id="memoryDate" required value="">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">分类</label>
+                    <select class="form-select" id="memoryCategory">
+                        <option value="日常">🌸 日常</option>
+                        <option value="旅行">✈️ 旅行</option>
+                        <option value="纪念日">💝 纪念日</option>
+                        <option value="美食">🍰 美食</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">描述</label>
+                    <textarea class="form-textarea" id="memoryDescription" required placeholder="写下这个回忆的故事..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">照片（可选）</label>
+                    <input type="file" class="form-input" id="memoryPhoto" accept="image/jpeg,image/png" onchange="app.previewMemoryPhoto(event)">
+                    <img id="memoryPhotoPreview" class="viewer-image" style="display: none; margin-top: 15px;">
+                </div>
+                <button type="submit" class="btn-primary">保存回忆</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="diaryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">写日记</h3>
+                <button class="close-btn" onclick="app.closeModal('diaryModal')">×</button>
+            </div>
+            <form id="diaryForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">日期</label>
+                        <input type="date" class="form-input" id="diaryDate" required value="">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">标题</label>
+                        <input type="text" class="form-input" id="diaryTitle" required placeholder="日记标题">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">内容</label>
+                    <textarea class="form-textarea" id="diaryContentModal" required placeholder="写下今天的心情和故事..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">保存日记</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="directoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">新建目录</h3>
+                <button class="close-btn" onclick="app.closeModal('directoryModal')">×</button>
+            </div>
+            <form id="directoryForm">
+                <div class="form-group">
+                    <label class="form-label">目录名称</label>
+                    <input type="text" class="form-input" id="directoryName" required placeholder="输入目录名称">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">选择图标</label>
+                    <select class="form-select" id="directoryIcon">
+                        <option value="📂">📂 文件夹</option>
+                        <option value="🌸">🌸 花朵</option>
+                        <option value="✈️">✈️ 飞机</option>
+                        <option value="💝">💝 爱心</option>
+                        <option value="🍰">🍰 蛋糕</option>
+                        <option value="🎬">🎬 电影</option>
+                        <option value="🎵">🎵 音乐</option>
+                        <option value="📚">📚 书本</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">创建目录</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal photo-viewer-modal" id="photoViewerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="viewerTitle">照片详情</h3>
+                <button class="close-btn" onclick="app.closeModal('photoViewerModal')">×</button>
+            </div>
+            <img id="viewerImage" class="viewer-image" src="" alt="">
+            <div class="viewer-info">
+                <p class="viewer-description" id="viewerDescription"></p>
+                <div class="viewer-nav">
+                    <button class="nav-btn" onclick="app.prevPhoto()">‹</button>
+                    <button class="btn-danger" onclick="app.deletePhoto()">🗑️ 删除</button>
+                    <button class="nav-btn" onclick="app.nextPhoto()">›</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('memoryDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('diaryDate').value = new Date().toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>
